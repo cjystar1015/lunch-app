@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>강원길잡이 - 강원도민 따라하기</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard 폰트 CDN -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        /* 폰트 적용 및 기본 스타일 설정 */
+        body {
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+        }
+
+        /* 페이드인 애니메이션 정의 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="m-0 p-0 font-sans">
+    
+    <!-- 시작 화면 (screen-start) -->
+    <div id="screen-start" class="screen flex flex-col items-center justify-center h-screen bg-gradient-to-b from-[#D2B48C] to-[#A68966] text-white p-6 animate-fade-in">
+        
+        <!-- 위쪽: 큰 여행 이모지 -->
+        <div class="text-8xl mb-6 animate-bounce">
+            ⛰️
+        </div>
+
+        <!-- 가운데: 서비스 제목 -->
+        <h1 class="text-5xl font-extrabold mb-3 tracking-tight">
+            강원길잡이
+        </h1>
+
+        <!-- 가운데: 부제 -->
+        <p class="text-xl font-medium opacity-90">
+            강원도민 따라하기
+        </p>
+
+        <!-- 하단 안내 문구 -->
+        <div class="mt-12 text-sm opacity-70 text-center">
+            현지인이 즐겨 찾는 진짜 맛집을 만나보세요.
+        </div>
+
+        <!-- 시작 버튼: 
+            - 클릭 시 showScreen('screen-input')을 호출하여 화면 전환
+        -->
+        <button 
+            onclick="showScreen('screen-input')"
+            class="mt-8 px-12 py-4 bg-white text-orange-500 font-bold text-xl rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 active:scale-95"
+        >
+            따라가기
+        </button>
+    </div>
+
+    <!-- 입력 화면 (screen-input): 사용자 취향 파악 카드 -->
+    <div id="screen-input" class="screen hidden min-h-screen bg-gradient-to-b from-[#D2B48C] to-[#A68966] text-white p-6 relative">
+        
+        <!-- 좌측 상단: 뒤로가기 버튼 -->
+        <button 
+            onclick="showScreen('screen-start')"
+            class="absolute top-6 left-6 text-3xl font-bold hover:scale-110 transition-transform"
+        >
+            ←
+        </button>
+
+        <!-- 상단 안내 문구 -->
+        <div class="text-center mt-12 mb-8">
+            <h2 class="text-3xl font-bold">당신을 알려주세요!</h2>
+        </div>
+
+        <!-- 질문 카드 영역: 흰색 배경, 둥근 모서리, 부드러운 그림자 -->
+        <div class="bg-white rounded-3xl p-8 shadow-2xl max-w-md mx-auto space-y-8 text-gray-800 animate-fade-in">
+            
+            <!-- 질문 1: 강원도민 여부 -->
+            <div class="question-group">
+                <p class="font-bold mb-3 text-lg">강원도민 이세요?</p>
+                <div class="flex gap-2">
+                    <button onclick="selectOption(this)" class="option-btn flex-1 py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">예</button>
+                    <button onclick="selectOption(this)" class="option-btn flex-1 py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">아니오</button>
+                </div>
+            </div>
+
+            <!-- 질문 2: 예산 -->
+            <div class="question-group">
+                <p class="font-bold mb-3 text-lg">예산은 얼마인가요?</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">10만원 이하</button>
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">10만원 이상 30만원 이하</button>
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">30만원 이상</button>
+                </div>
+            </div>
+
+            <!-- 질문 3: 목적 -->
+            <div id="group-purpose" class="question-group">
+                <p class="font-bold mb-3 text-lg">뭐하고 싶으세요?</p>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors text-sm">식사</button>
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors text-sm">카페</button>
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors text-sm">술 한잔</button>
+                </div>
+            </div>
+
+            <!-- 질문 4: 동행 -->
+            <div id="group-companion" class="question-group">
+                <p class="font-bold mb-3 text-lg">누구랑 가세요?</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">혼자</button>
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">친구</button>
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">연인</button>
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">가족</button>
+                </div>
+            </div>
+
+            <!-- 질문 5: 분위기 -->
+            <div id="group-vibe" class="question-group">
+                <p class="font-bold mb-3 text-lg">어떤 분위기를 원하세요?</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">로컬 찐맛집</button>
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">감성적인 곳</button>
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">시장/골목</button>
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">깔끔한 식당</button>
+                </div>
+            </div>
+
+            <!-- 질문 6: 이동 범위 -->
+            <div class="question-group">
+                <p class="font-bold mb-3 text-lg">어디까지 이동 가능하세요?</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">도보 10분</button>
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">차로 20분</button>
+                    <button onclick="selectOption(this)" class="option-btn py-3 rounded-xl border-2 border-orange-500 text-orange-500 font-bold hover:bg-orange-50 transition-colors">상관없음</button>
+                </div>
+            </div>
+
+            <!-- 결과 확인 버튼 -->
+            <button 
+                onclick="renderRecommendations()"
+                class="w-full mt-4 py-4 bg-orange-500 text-white font-bold text-xl rounded-2xl shadow-lg hover:bg-orange-600 transition-all active:scale-95"
+            >
+                추천 결과 보기
+            </button>
+        </div>
+
+        <!-- 하단 여백용 -->
+        <div class="h-12"></div>
+    </div>
+
+    <!-- 결과 화면 (screen-result): 맞춤 추천 리스트 -->
+    <div id="screen-result" class="screen hidden min-h-screen bg-gradient-to-b from-[#D2B48C] to-[#A68966] text-white p-6 relative">
+        
+        <!-- 좌측 상단: 뒤로가기 버튼 -->
+        <button 
+            onclick="showScreen('screen-input')"
+            class="absolute top-6 left-6 text-3xl font-bold hover:scale-110 transition-transform"
+        >
+            ←
+        </button>
+
+        <!-- 상단 안내 문구 -->
+        <div class="text-center mt-12 mb-8">
+            <h2 class="text-3xl font-bold">당신을 위한 추천!</h2>
+            <p class="opacity-80 mt-2">현지인들이 사랑하는 장소들입니다.</p>
+        </div>
+
+        <!-- 추천 카드 리스트 컨테이너 -->
+        <div id="recommendation-list" class="max-w-md mx-auto space-y-4 animate-fade-in">
+            <!-- 자바스크립트로 카드가 생성되어 들어갈 자리 -->
+        </div>
+
+        <!-- 다시 하기 버튼 -->
+        <div class="max-w-md mx-auto mt-10">
+            <button 
+                onclick="showScreen('screen-start')"
+                class="w-full py-4 border-2 border-white text-white font-bold text-lg rounded-2xl hover:bg-white hover:text-[#D2B48C] transition-all"
+            >
+                처음부터 다시하기
+            </button>
+        </div>
+
+        <!-- 하단 여백용 -->
+        <div class="h-12"></div>
+    </div>
+
+    <script>
+        /**
+         * 추천 데이터 배열
+         * type 속성을 추가하여 목적(식사, 카페, 술 한잔)과 매칭
+         */
+        const recommendations = [
+            { type: "식사", emoji: "🍲", name: "장칼국수", category: "강릉 로컬", price: "9,000원", description: "골목에서 먹는 얼큰한 강원 대표 음식" },
+            { type: "식사", emoji: "🍚", name: "백반집", category: "동네 식당", price: "8,000원", description: "현지인이 매일 가는 진짜 밥집" },
+            { type: "식사", emoji: "🥟", name: "시장 만두", category: "전통시장", price: "5,000원", description: "시장 안에서 즐기는 가성비 간식" },
+            { type: "카페", emoji: "☕", name: "명주동 감성카페", category: "카페", price: "6,500원", description: "골목 분위기 + 감성 인테리어" },
+            { type: "카페", emoji: "🍵", name: "전통 찻집", category: "카페", price: "7,000원", description: "조용하고 여유로운 분위기" },
+            { type: "카페", emoji: "🍰", name: "디저트 카페", category: "카페", price: "8,000원", description: "사진 찍기 좋은 인기 카페" },
+            { type: "식사", emoji: "🍖", name: "로컬 고깃집", category: "한식", price: "25,000원", description: "현지인 회식 단골집" },
+            { type: "술 한잔", emoji: "🍺", name: "수제맥주 펍", category: "주점", price: "18,000원", description: "강릉 로컬 맥주 인기 장소" },
+            { type: "술 한잔", emoji: "🍢", name: "포차 골목", category: "야시장", price: "15,000원", description: "친구들과 가기 좋은 분위기" }
+        ];
+
+        /**
+         * 화면 전환 함수
+         */
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.add('hidden');
+            });
+
+            const targetScreen = document.getElementById(screenId);
+            if (targetScreen) {
+                targetScreen.classList.remove('hidden');
+                targetScreen.classList.remove('animate-fade-in');
+                void targetScreen.offsetWidth; 
+                targetScreen.classList.add('animate-fade-in');
+            }
+        }
+
+        /**
+         * 추천 데이터를 기반으로 단 하나의 카드를 생성하고 화면을 전환함
+         * 사용자가 선택한 '목적'에 따라 필터링 수행
+         */
+        function renderRecommendations() {
+            // 1. 선택된 목적(식사, 카페, 술 한잔) 가져오기
+            const purposeGroup = document.getElementById('group-purpose');
+            const selectedPurposeBtn = purposeGroup.querySelector('.bg-orange-500');
+            
+            if (!selectedPurposeBtn) {
+                alert('뭐하고 싶은지 선택해주세요!');
+                return;
+            }
+            
+            const selectedPurpose = selectedPurposeBtn.innerText.trim();
+
+            // 2. 선택된 목적에 맞는 데이터 필터링
+            const filteredData = recommendations.filter(item => item.type === selectedPurpose);
+
+            // 3. 필터링된 데이터 중 하나 선택 (무작위 대신 첫 번째 혹은 다른 조건 추가 가능)
+            // 여기서는 목적 내에서 더 세부적인 분위기(vibe)까지 고려하여 "가장 적절한" 하나를 선택합니다.
+            const vibeGroup = document.getElementById('group-vibe');
+            const selectedVibeBtn = vibeGroup.querySelector('.bg-orange-500');
+            const selectedVibe = selectedVibeBtn ? selectedVibeBtn.innerText.trim() : "";
+
+            // 분위기까지 고려한 매칭 로직 (간단화)
+            let item = filteredData[0]; // 기본값
+            if (selectedVibe) {
+                const vibeMatch = filteredData.find(d => d.description.includes(selectedVibe) || d.category.includes(selectedVibe));
+                if (vibeMatch) item = vibeMatch;
+            }
+
+            // 4. 카드 렌더링
+            const listContainer = document.getElementById('recommendation-list');
+            listContainer.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 shadow-xl flex flex-col items-center text-center text-gray-800 animate-fade-in">
+                    <div class="text-7xl bg-orange-50 w-32 h-32 flex items-center justify-center rounded-3xl mb-6 shadow-inner">
+                        ${item.emoji}
+                    </div>
+                    <div class="w-full">
+                        <div class="inline-block px-3 py-1 bg-orange-100 text-orange-600 text-xs font-bold rounded-full mb-3">
+                            ${item.category}
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-900 mb-2">${item.name}</h3>
+                        <div class="text-lg text-gray-500 mb-4 font-medium">
+                            대략 ${item.price}
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 italic text-gray-600 mb-2">
+                            "${item.description}"
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 5. 화면 전환
+            showScreen('screen-result');
+        }
+
+        /**
+         * 옵션 선택 함수
+         */
+        function selectOption(btn) {
+            const group = btn.closest('.question-group');
+            group.querySelectorAll('.option-btn').forEach(opt => {
+                opt.classList.remove('bg-orange-500', 'text-white');
+                opt.classList.add('text-orange-500', 'bg-white');
+            });
+            btn.classList.add('bg-orange-500', 'text-white');
+            btn.classList.remove('text-orange-500', 'bg-white');
+        }
+    </script>
+
+    <!-- 
+        한국어 주석: 
+        이 파일은 GEMINI.md의 지침에 따라 작성되었습니다.
+        단일 파일 구조(SPA 방식)를 유지하며, JavaScript를 통해 화면 전환을 관리합니다.
+    -->
+</body>
+</html>
